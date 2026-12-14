@@ -18,9 +18,7 @@ use panic_rtt_target as _;
 use rtt_target::rtt_init_print;
 
 const SCREEN_SIZE: usize = 5;
-const FRAME_DELAY: u32 = 10;
-
-
+const FRAME_DELAY: u32 = 5;
 
 #[entry]
 fn main() -> ! {
@@ -31,7 +29,7 @@ fn main() -> ! {
     let mut display = Display::new(board.display_pins);
     let mut timer = timer::Timer::new(board.TIMER0);
 
-    let wall = Wall::new();
+    let mut wall = Wall::new();
     let mut bird = Bird::new();
     let mut frame = Frame::new();
 
@@ -39,9 +37,10 @@ fn main() -> ! {
 
     loop {
         bird.next_frame();
+        wall.next_frame();
         frame.next_frame(&bird, &wall);
 
-        display.show(&mut timer, frame.matrix, 100);
+        display.show(&mut timer, frame.matrix, 10);
         timer.delay_ms(FRAME_DELAY);
     }
 }   
